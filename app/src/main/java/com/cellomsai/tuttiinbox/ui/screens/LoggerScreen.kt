@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -64,6 +65,9 @@ private val SUMMARY_FIELDS = listOf(
     "android.subText" to R.string.logger_field_sub_text,
 )
 
+/** ルール作成時のキーワード候補にする extras（先に見つかったものを使う）。 */
+private val RULE_KEYWORD_KEYS = listOf("android.conversationTitle", "android.title")
+
 /** 折りたたみ時に本文などを表示する最大行数。 */
 private const val SUMMARY_MAX_LINES = 3
 
@@ -78,12 +82,14 @@ private val TIME_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("M/d
  *
  * @param logBuffer 通知ロガーのバッファ
  * @param accessGranted 通知アクセスが許可されているか
+ * @param onCreateRule この通知のアプリと会話名から、チャンネルルールを作り始める
  * @param onBack 前の画面へ戻る
  */
 @Composable
 fun LoggerScreen(
     logBuffer: NotificationLogBuffer,
     accessGranted: Boolean,
+    onCreateRule: (TargetApp, String) -> Unit,
     onBack: () -> Unit,
 ) {
     val entries by logBuffer.entries.collectAsStateWithLifecycle()
@@ -151,7 +157,7 @@ fun LoggerScreen(
                         }
                     }
                     items(items = entries, key = { it.sequence }) { entry ->
-                        LoggedNotificationCard(entry)
+                        LoggedNotificationCard(entry, onCreateRule)
                     }
                 }
             }
@@ -185,7 +191,10 @@ private fun NoAccessBanner(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun LoggedNotificationCard(entry: LoggedNotification) {
+private fun LoggedNotificationCard(
+    entry: LoggedNotification,
+    onCreateRule: (TargetApp, String) -> Unit,
+) {
     val notification = entry.notification
     var expanded by rememberSaveable(entry.sequence) { mutableStateOf(false) }
     val app = TargetApp.fromPackage(notification.packageName)
@@ -219,6 +228,18 @@ private fun LoggedNotificationCard(entry: LoggedNotification) {
                         }
                     }
                 }
+            }
+        }
+
+        val ruleKeyword = RULE_KEYWORD_KEYS.firstNotNullOfOrNull { key ->
+            notification.extras.firstOrNull { it.key == key }?.value?.takeIf { it.isNotBlank() && it != "null" }
+        }
+        if (app != null && ruleKeyword != null) {
+            FilledTonalButton(
+                onClick = { onCreateRule(app, ruleKeyword) },
+                modifier = Modifier.padding(start = 16.dp, top = 12.dp),
+            ) {
+                Text(stringResource(R.string.logger_create_rule))
             }
         }
 

@@ -6,10 +6,35 @@
     <string name="action_back">戻る</string>
     <string name="action_settings">設定</string>
 
-    <!-- メイン -->
-    <string name="main_empty_title">タイムラインは準備中です</string>
-    <string name="main_empty_body">まずは通知ロガーで、LINE・Discord・Gmail の通知が届くことを確認してください。</string>
-    <string name="main_open_logger">通知ロガーを開く</string>
+    <!-- タイムライン（F3） -->
+    <string name="timeline_no_rules_title">まずはチャンネルを決めましょう</string>
+    <string name="timeline_no_rules_body">どの通知を集めるかを「ルール」で決めます。ルールに合った通知だけがここに並びます。</string>
+    <string name="timeline_add_rule">ルールを追加する</string>
+    <string name="timeline_no_posts_title">まだ届いていません</string>
+    <string name="timeline_no_posts_body">ルールに合う通知が届くと、ここに並びます。届くのは、これから先の通知です。</string>
+    <string name="timeline_no_match_title">見つかりませんでした</string>
+    <string name="timeline_no_match_body">絞り込みや検索の条件を変えてみてください。</string>
+    <string name="timeline_search_hint">本文を検索</string>
+    <string name="timeline_search_clear">検索を消す</string>
+    <string name="timeline_filter_unread">未読 %1$d</string>
+    <string name="timeline_open_app">%1$s を開く</string>
+
+    <!-- チャンネルルール（F2） -->
+    <string name="rules_title">チャンネルルール</string>
+    <string name="rules_add">ルールを追加する</string>
+    <string name="rules_hint">上のルールから順に判定し、最初に合ったチャンネルに入ります。</string>
+    <string name="rules_empty_title">ルールがまだありません</string>
+    <string name="rules_empty_body">グループ名や送信者名に含まれる言葉を登録すると、その通知だけを集めます。通知ロガーから作ると入力が省けます。</string>
+    <string name="rules_row_summary">%1$s ・「%2$s」を含む</string>
+    <string name="rules_dialog_new">ルールを追加</string>
+    <string name="rules_dialog_edit">ルールを編集</string>
+    <string name="rules_field_keyword">含む言葉</string>
+    <string name="rules_field_keyword_help">グループ名・送信者・本文のどれかに含まれる言葉</string>
+    <string name="rules_field_name">表示名</string>
+    <string name="rules_field_name_help">例: 全体LINE、チェロパートLINE</string>
+    <string name="rules_save">保存</string>
+    <string name="rules_delete">削除</string>
+    <string name="rules_cancel">やめる</string>
 
     <!-- 権限案内（F6） -->
     <string name="permission_title">通知へのアクセスを\n許可してください</string>
@@ -37,6 +62,10 @@
     <string name="settings_title">設定</string>
     <string name="settings_tagline">オケの連絡を、ゆるっとひとつに。</string>
     <string name="settings_section_permission">権限</string>
+    <string name="settings_section_channels">チャンネル</string>
+    <string name="settings_rules_title">チャンネルルール</string>
+    <string name="settings_rules_none">まだありません。集める通知を決めます</string>
+    <string name="settings_rules_count">%1$d 件のルール</string>
     <string name="settings_section_alert">お知らせ</string>
     <string name="alert_volume_title">通知音量</string>
     <string name="alert_volume_summary">端末の通知音量に対する割合</string>
@@ -76,5 +105,6 @@
     <string name="logger_field_sub_text">補足</string>
     <string name="logger_field_category">カテゴリ</string>
     <string name="logger_category_none">なし</string>
+    <string name="logger_create_rule">このチャンネルをルールにする</string>
     <string name="logger_raw_toggle">生データ（%1$d 項目）</string>
 </resources>

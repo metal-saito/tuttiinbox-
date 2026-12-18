@@ -6,6 +6,13 @@
     <!-- お知らせのバイブレーション用（F11） -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- 長押しで元のアプリを起動するため、対象アプリの存在確認を許可する（F3） -->
+    <queries>
+        <package android:name="jp.naver.line.android" />
+        <package android:name="com.discord" />
+        <package android:name="com.google.android.gm" />
+    </queries>
+
     <application
         android:name=".TuttiInboxApp"
         android:allowBackup="false"

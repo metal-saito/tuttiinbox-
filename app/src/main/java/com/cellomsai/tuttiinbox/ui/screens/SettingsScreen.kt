@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Icon
@@ -52,6 +53,8 @@ import com.cellomsai.tuttiinbox.ui.theme.LocalStatusColors
  * チャンネルルールの一覧・編集（F2）は後続ステップでここに追加する。
  *
  * @param accessGranted 通知アクセスが許可されているか
+ * @param ruleCount 登録済みのチャンネルルールの数
+ * @param onOpenRules チャンネルルールの画面を開く
  * @param alertSettings お知らせ（音量・バイブ）の設定
  * @param ringerMode 端末の現在の着信モード
  * @param lastTestResult 直近の「ためしに鳴らす」の結果
@@ -64,9 +67,11 @@ import com.cellomsai.tuttiinbox.ui.theme.LocalStatusColors
 @Composable
 fun SettingsScreen(
     accessGranted: Boolean,
+    ruleCount: Int,
     alertSettings: AlertSettings,
     ringerMode: RingerMode,
     lastTestResult: AlertAction?,
+    onOpenRules: () -> Unit,
     onVolumeChange: (Int) -> Unit,
     onVibrateChange: (Boolean) -> Unit,
     onTestAlert: () -> Unit,
@@ -121,6 +126,28 @@ fun SettingsScreen(
                     summary = stringResource(R.string.settings_access_summary),
                     onClick = { NotificationAccess.openSettings(context) },
                     trailing = { AccessStatus(accessGranted) },
+                )
+            }
+
+            Spacer(Modifier.height(28.dp))
+            SectionLabel(stringResource(R.string.settings_section_channels))
+            SurfaceCard {
+                SettingsRow(
+                    icon = Icons.Filled.Email,
+                    title = stringResource(R.string.settings_rules_title),
+                    summary = if (ruleCount == 0) {
+                        stringResource(R.string.settings_rules_none)
+                    } else {
+                        stringResource(R.string.settings_rules_count, ruleCount)
+                    },
+                    onClick = onOpenRules,
+                    trailing = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    },
                 )
             }
 
