@@ -21,8 +21,15 @@
     <string name="permission_after_title">許可した後の通知が対象</string>
     <string name="permission_after_body">許可する前に届いた通知は取得できません。</string>
     <string name="permission_open_settings">通知へのアクセスを許可する</string>
-    <string name="permission_help_toggle">スイッチが押せないときは</string>
-    <string name="permission_restricted_body">Android 13 以降では、ストア以外から入れたアプリは最初この設定を変更できません。アプリ情報の右上のメニュー（︙）から「制限付き設定を許可」を選び、もう一度お試しください。</string>
+    <string name="permission_retry">もう一度、通知へのアクセスを許可する</string>
+    <string name="permission_help_toggle">「アクセスを拒否されました」と出るときは</string>
+    <string name="permission_help_close">最初の説明に戻る</string>
+    <string name="permission_restricted_title">あと少しです。\n端末側の制限を解除します</string>
+    <string name="permission_restricted_body">ストア以外から入れたアプリは、Android が最初この設定を止めています（「アクセスを拒否されました」「制限付き設定」と表示されます）。次の手順で解除できます。</string>
+    <string name="permission_step_1">下のボタンで、このアプリの「アプリ情報」を開く</string>
+    <string name="permission_step_2">右上のメニュー（︙）を押し、「制限付き設定を許可」を選ぶ（指紋や PIN の確認があります）</string>
+    <string name="permission_step_3">このアプリに戻り、下の「もう一度、通知へのアクセスを許可する」を押してスイッチをオンにする</string>
+    <string name="permission_restricted_note">︙ に「制限付き設定を許可」が無いときは、一度スイッチを押して拒否の表示を出してから、もう一度アプリ情報を開いてください。</string>
     <string name="permission_open_app_info">アプリ情報を開く</string>
     <string name="permission_open_failed">設定画面を開けませんでした。端末の「設定」から「通知へのアクセス」を探してください。</string>
 
