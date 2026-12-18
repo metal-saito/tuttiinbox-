@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 3本の線が1本にまとまる（複数の連絡を1本のタイムラインへ）イメージ -->
+<!-- うとうとしている、ゆるい猫の顔 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,38h40v6h-40z M34,51h40v6h-40z M34,64h26v6h-26z" />
+        android:fillColor="#FFF4E3"
+        android:pathData="M35,50 L37,32 L51,41 Z M73,50 L71,32 L57,41 Z" />
+    <path
+        android:fillColor="#FFF4E3"
+        android:pathData="M32,57a22,19 0 1,0 44,0a22,19 0 1,0 -44,0" />
+    <path
+        android:pathData="M41,55 q4,4 8,0 M59,55 q4,4 8,0 M50,62 q2,3 4,0 q2,3 4,0"
+        android:strokeColor="#5A4034"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="#F2A3A0"
+        android:pathData="M52.2,59 h3.6 l-1.8,2.2 z" />
 </vector>

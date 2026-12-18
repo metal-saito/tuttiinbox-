@@ -1,20 +1,20 @@
 package com.cellomsai.tuttiinbox.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cellomsai.tuttiinbox.R
+import com.cellomsai.tuttiinbox.ui.components.AppTopBar
+import com.cellomsai.tuttiinbox.ui.components.EmptyState
 
 /**
  * メイン画面。
@@ -24,48 +24,45 @@ import com.cellomsai.tuttiinbox.R
  *
  * @param accessGranted 通知アクセスが許可されているか
  * @param onOpenSettings アプリ内の設定画面を開く
+ * @param onOpenLogger 通知ロガーを開く
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
     accessGranted: Boolean,
     onOpenSettings: () -> Unit,
+    onOpenLogger: () -> Unit,
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.app_name)) },
+            AppTopBar(
+                title = stringResource(R.string.app_name),
                 actions = {
-                    TextButton(onClick = onOpenSettings) {
-                        Text(stringResource(R.string.action_settings))
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(
+                            imageVector = Icons.Filled.Settings,
+                            contentDescription = stringResource(R.string.action_settings),
+                        )
                     }
                 },
             )
         },
     ) { innerPadding ->
         if (accessGranted) {
-            TimelinePlaceholder(modifier = Modifier.padding(innerPadding))
+            EmptyState(
+                title = stringResource(R.string.main_empty_title),
+                body = stringResource(R.string.main_empty_body),
+                modifier = Modifier.padding(innerPadding),
+                action = {
+                    FilledTonalButton(
+                        onClick = onOpenLogger,
+                        modifier = Modifier.padding(top = 8.dp),
+                    ) {
+                        Text(stringResource(R.string.main_open_logger))
+                    }
+                },
+            )
         } else {
             PermissionGuide(modifier = Modifier.padding(innerPadding))
         }
-    }
-}
-
-@Composable
-private fun TimelinePlaceholder(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.main_timeline_placeholder_title),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        Text(
-            text = stringResource(R.string.main_timeline_placeholder_body),
-            style = MaterialTheme.typography.bodyMedium,
-        )
     }
 }

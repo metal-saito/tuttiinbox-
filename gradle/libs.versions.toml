@@ -4,6 +4,7 @@ kotlin = "2.0.21"
 compose-bom = "2024.11.00"
 navigation = "2.8.4"
 coroutines = "1.9.0"
+serialization = "1.7.3"
 lifecycle = "2.8.7"
 
 [libraries]
@@ -22,9 +23,12 @@ navigation-compose = { group = "androidx.navigation", name = "navigation-compose
 
 coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 
+serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+
 junit = { group = "junit", name = "junit", version = "4.13.2" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

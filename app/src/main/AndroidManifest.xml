@@ -3,6 +3,9 @@
 
     <!-- 注意: android.permission.INTERNET は宣言しない（データが端末外に出ないことを構造で保証する） -->
 
+    <!-- お知らせのバイブレーション用（F11） -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:name=".TuttiInboxApp"
         android:allowBackup="false"

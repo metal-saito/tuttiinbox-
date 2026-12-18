@@ -7,39 +7,67 @@
     <string name="action_settings">設定</string>
 
     <!-- メイン -->
-    <string name="main_timeline_placeholder_title">タイムラインは準備中です</string>
-    <string name="main_timeline_placeholder_body">通知アクセスは許可されています。まずは「設定」→「通知ロガー」で、LINE / Discord / Gmail の通知形式を確認してください。</string>
+    <string name="main_empty_title">タイムラインは準備中です</string>
+    <string name="main_empty_body">まずは通知ロガーで、LINE・Discord・Gmail の通知が届くことを確認してください。</string>
+    <string name="main_open_logger">通知ロガーを開く</string>
 
     <!-- 権限案内（F6） -->
-    <string name="permission_title">通知へのアクセスを許可してください</string>
-    <string name="permission_body">TuttiInbox は、LINE・Discord・Gmail の通知を読み取って、オーケストラの連絡を1つのタイムラインにまとめます。そのために「通知へのアクセス」の許可が必要です。</string>
-    <string name="permission_point_local">読み取った内容はこの端末の中だけに保存します。このアプリはインターネット通信の権限を持たないため、外部に送信されることはありません。</string>
-    <string name="permission_point_rules">保存するのは、あなたが設定したルールに一致した通知だけです。</string>
-    <string name="permission_point_after">取得できるのは、許可した後に届いた通知だけです。</string>
-    <string name="permission_open_settings">設定画面を開く</string>
-    <string name="permission_restricted_title">スイッチがグレーで押せない場合</string>
-    <string name="permission_restricted_body">Android 13 以降では、ストア以外から入れたアプリは最初この設定を変更できません。「アプリ情報」を開き、右上のメニュー（︙）から「制限付き設定を許可」を選んでから、もう一度お試しください。</string>
+    <string name="permission_title">通知へのアクセスを\n許可してください</string>
+    <string name="permission_body">LINE・Discord・Gmail の通知を読み取り、オーケストラの連絡を1つにまとめます。</string>
+    <string name="permission_local_title">端末の中だけで完結</string>
+    <string name="permission_local_body">インターネット通信の権限を持たないため、外部へ送信されません。</string>
+    <string name="permission_rules_title">保存するのは必要な通知だけ</string>
+    <string name="permission_rules_body">あなたが設定したルールに一致したものだけを保存します。</string>
+    <string name="permission_after_title">許可した後の通知が対象</string>
+    <string name="permission_after_body">許可する前に届いた通知は取得できません。</string>
+    <string name="permission_open_settings">通知へのアクセスを許可する</string>
+    <string name="permission_help_toggle">スイッチが押せないときは</string>
+    <string name="permission_restricted_body">Android 13 以降では、ストア以外から入れたアプリは最初この設定を変更できません。アプリ情報の右上のメニュー（︙）から「制限付き設定を許可」を選び、もう一度お試しください。</string>
     <string name="permission_open_app_info">アプリ情報を開く</string>
     <string name="permission_open_failed">設定画面を開けませんでした。端末の「設定」から「通知へのアクセス」を探してください。</string>
 
     <!-- 設定 -->
     <string name="settings_title">設定</string>
+    <string name="settings_tagline">オケの連絡を、ゆるっとひとつに。</string>
+    <string name="settings_section_permission">権限</string>
+    <string name="settings_section_alert">お知らせ</string>
+    <string name="alert_volume_title">通知音量</string>
+    <string name="alert_volume_summary">端末の通知音量に対する割合</string>
+    <string name="alert_volume_value">%1$d%%</string>
+    <string name="alert_vibrate_title">バイブレーション</string>
+    <string name="alert_vibrate_summary">マナーモード中はバイブだけでお知らせ</string>
+    <string name="alert_mode_now">いまの端末: %1$s</string>
+    <string name="alert_mode_summary">端末のマナーモードに合わせて鳴らします</string>
+    <string name="alert_mode_normal">通常</string>
+    <string name="alert_mode_vibrate">マナーモード</string>
+    <string name="alert_mode_silent">サイレント</string>
+    <string name="alert_test">ためす</string>
+    <string name="alert_test_result_both">音とバイブでお知らせしました</string>
+    <string name="alert_test_result_sound">音でお知らせしました</string>
+    <string name="alert_test_result_vibrate">バイブだけでお知らせしました</string>
+    <string name="alert_test_result_none">いまは音もバイブも鳴りません</string>
+    <string name="settings_section_tools">開発ツール</string>
     <string name="settings_access_title">通知へのアクセス</string>
+    <string name="settings_access_summary">通知を読み取るために必要です</string>
     <string name="settings_access_granted">許可済み</string>
-    <string name="settings_access_denied">未許可（タップして設定を開く）</string>
+    <string name="settings_access_denied">未許可</string>
     <string name="settings_logger_title">通知ロガー</string>
-    <string name="settings_logger_summary">対象アプリの生の通知内容を確認する（開発・ルール作成用）</string>
+    <string name="settings_logger_summary">届いた通知の中身をそのまま確認</string>
+    <string name="settings_footer">データはこの端末の中だけに保存されます</string>
 
     <!-- 通知ロガー（F5） -->
     <string name="logger_title">通知ロガー</string>
-    <string name="logger_clear">消去</string>
-    <string name="logger_notice">LINE / Discord / Gmail の通知を直近 %1$d 件まで表示します。内容はメモリ上にだけ保持し、アプリを終了すると消えます。</string>
-    <string name="logger_empty">まだ通知を受け取っていません。対象アプリに通知が届くと、ここに表示されます。</string>
-    <string name="logger_no_access">通知へのアクセスが許可されていないため、記録できません。</string>
+    <string name="logger_clear">記録を消去</string>
+    <string name="logger_notice">直近 %1$d 件まで表示します。アプリを終了すると消えます。</string>
+    <string name="logger_empty_title">まだ通知がありません</string>
+    <string name="logger_empty_body">LINE・Discord・Gmail に通知が届くと、ここに表示されます。</string>
+    <string name="logger_no_access">通知へのアクセスが未許可のため、記録できません。</string>
     <string name="logger_count">%1$d 件</string>
-    <string name="logger_category">カテゴリ: %1$s</string>
+    <string name="logger_field_conversation">会話</string>
+    <string name="logger_field_title">タイトル</string>
+    <string name="logger_field_text">本文</string>
+    <string name="logger_field_sub_text">補足</string>
+    <string name="logger_field_category">カテゴリ</string>
     <string name="logger_category_none">なし</string>
-    <string name="logger_extras_count">extras %1$d 項目</string>
-    <string name="logger_expand">すべての extras を表示</string>
-    <string name="logger_collapse">折りたたむ</string>
+    <string name="logger_raw_toggle">生データ（%1$d 項目）</string>
 </resources>

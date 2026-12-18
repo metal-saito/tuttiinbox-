@@ -7,10 +7,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.cellomsai.tuttiinbox.AppContainer
+import com.cellomsai.tuttiinbox.core.alert.AlertAction
 import com.cellomsai.tuttiinbox.notification.NotificationAccess
 import com.cellomsai.tuttiinbox.ui.screens.LoggerScreen
 import com.cellomsai.tuttiinbox.ui.screens.MainScreen
@@ -49,11 +51,32 @@ fun TuttiInboxNavHost(container: AppContainer) {
             MainScreen(
                 accessGranted = accessGranted,
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                onOpenLogger = { navController.navigate(Routes.LOGGER) },
             )
         }
         composable(Routes.SETTINGS) {
+            val alertSettings by container.alertSettingsRepository.settings.collectAsStateWithLifecycle()
+            var ringerMode by remember { mutableStateOf(container.postAlerter.currentRingerMode()) }
+            var lastTestResult by remember { mutableStateOf<AlertAction?>(null) }
+            LifecycleResumeEffect(Unit) {
+                ringerMode = container.postAlerter.currentRingerMode()
+                onPauseOrDispose { }
+            }
             SettingsScreen(
                 accessGranted = accessGranted,
+                alertSettings = alertSettings,
+                ringerMode = ringerMode,
+                lastTestResult = lastTestResult,
+                onVolumeChange = { percent ->
+                    container.alertSettingsRepository.update { it.copy(volumePercent = percent) }
+                },
+                onVibrateChange = { enabled ->
+                    container.alertSettingsRepository.update { it.copy(vibrate = enabled) }
+                },
+                onTestAlert = {
+                    ringerMode = container.postAlerter.currentRingerMode()
+                    lastTestResult = container.postAlerter.alert(alertSettings)
+                },
                 onBack = { navController.popBackStack() },
                 onOpenLogger = { navController.navigate(Routes.LOGGER) },
             )
