@@ -8,8 +8,8 @@ const val VOLUME_PERCENT_MIN = 0
 /** 通知音量の最大値（%）。 */
 const val VOLUME_PERCENT_MAX = 100
 
-/** 通知音量の初期値（%）。 */
-const val VOLUME_PERCENT_DEFAULT = 70
+/** 通知音量の初期値（%）。控えめに鳴るよう小さめにしている。 */
+const val VOLUME_PERCENT_DEFAULT = 30
 
 /** 音量スライダーの刻み幅（%）。 */
 const val VOLUME_PERCENT_STEP = 10

@@ -6,7 +6,7 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.VibrationEffect
 import android.os.Vibrator
-import android.provider.Settings
+import com.cellomsai.tuttiinbox.R
 import com.cellomsai.tuttiinbox.core.alert.AlertAction
 import com.cellomsai.tuttiinbox.core.alert.AlertDecider
 import com.cellomsai.tuttiinbox.core.alert.AlertSettings
@@ -16,6 +16,7 @@ import com.cellomsai.tuttiinbox.core.alert.RingerMode
  * 新着のお知らせ（通知音とバイブ）を実際に鳴らす。
  *
  * 何を鳴らすかの判断は [AlertDecider] に委譲し、端末のマナーモード・サイレントに従う。
+ * 音はアプリ同梱の優しいチャイム（`res/raw/gentle_chime.wav`）を使い、
  * 音量は端末の通知音量に対する割合として適用する。
  */
 class PostAlerter(context: Context) {
@@ -54,7 +55,9 @@ class PostAlerter(context: Context) {
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build(),
             )
-            player.setDataSource(appContext, Settings.System.DEFAULT_NOTIFICATION_URI)
+            appContext.resources.openRawResourceFd(R.raw.gentle_chime).use { fd ->
+                player.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+            }
             player.setVolume(volume, volume)
             player.setOnPreparedListener { it.start() }
             player.setOnCompletionListener { it.release() }
